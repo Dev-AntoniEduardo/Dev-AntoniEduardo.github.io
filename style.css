@@ -1,0 +1,243 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #e6e6e6;
+    background-color: #0b0b0b;
+    background-image:
+        url('img/grid.png'),
+        url('img/texture.png'),
+        url('img/glow.gif');
+    background-repeat: repeat, repeat, no-repeat;
+    background-size: auto, cover, cover;
+    background-attachment: fixed, fixed, fixed;
+}
+
+header {
+    background: #000;
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 999;
+    text-align: center;
+}
+
+nav a {
+    color: #00aaff;
+    margin: 0 25px;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #00d4ff;
+}
+
+.hero {
+    padding-top: 160px;
+    padding-bottom: 80px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 42px;
+    color: #00aaff;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+    color: #ccc;
+}
+
+.content {
+    padding: 60px 10vw;
+}
+
+.subtitle {
+    color: #cfcfcf;
+    margin-bottom: 25px;
+    font-size: 18px;
+}
+
+/* HARD SKILLS CAROUSEL */
+.skills-carousel {
+    overflow: hidden;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 25px 0;
+}
+
+.carousel-track {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    animation: scroll 12s linear infinite;
+}
+
+.skill-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90px;
+}
+
+.skill-item img {
+    width: 60px;
+    height: 60px;
+    filter: drop-shadow(0 0 8px #00aaff);
+    margin-bottom: 10px;
+}
+
+.skill-item span {
+    font-size: 14px;
+    color: #e6e6e6;
+}
+
+@keyframes scroll {
+    from { transform: translateX(0);}
+    to   { transform: translateX(-50%);}
+}
+
+/* SOFT SKILLS */
+.soft-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.soft-item {
+    background: rgba(255,255,255,0.05);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #0a84ff55;
+    text-align: center;
+    font-size: 16px;
+    color: #e6e6e6;
+    transition: 0.3s;
+}
+
+.soft-item:hover {
+    background: rgba(10,132,255,0.15);
+    transform: translateY(-3px);
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #000;
+    margin-top: 40px;
+}
+
+/* GRID */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+    margin-top: 30px;
+}
+
+/* CARD */
+.project-card {
+    background: rgba(15, 15, 15, 0.9);
+    border: 1px solid #0a84ff55;
+    border-radius: 20px;
+    box-shadow: 0 0 15px #0a84ff33;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #0a84ff77;
+}
+
+/* CARROSSEL */
+.carousel {
+    position: relative;
+    overflow: hidden;
+}
+
+.carousel-track {
+    display: flex;
+    scroll-behavior: smooth;
+    overflow-x: auto;
+}
+
+.carousel-img {
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #000000aa;
+    border: 1px solid #00aaff;
+    padding: 8px;
+    cursor: pointer;
+    color: #00aaff;
+    border-radius: 8px;
+}
+
+.carousel-btn:hover {
+    background: #00aaff;
+    color: #000;
+}
+
+.carousel-btn.left { left: 10px; }
+.carousel-btn.right { right: 10px; }
+
+/* TÍTULO */
+.project-title {
+    color: #00aaff;
+    font-size: 22px;
+    margin: 15px 20px 5px 20px;
+}
+
+/* DESCRIÇÃO */
+.project-desc {
+    margin: 0 20px 15px 20px;
+    color: #cccccc;
+}
+
+/* TAGS */
+.project-tags span {
+    background: #0d0d0d;
+    border: 1px solid #0077cc;
+    padding: 5px 10px;
+    border-radius: 8px;
+    margin-right: 5px;
+    margin-bottom: 8px;
+    display: inline-block;
+    color: #cce8ff;
+}
+
+/* BOTÕES */
+.project-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 20px;
+}
+
+.btn-project, .btn-code {
+    background: #0d0d0d;
+    border: 1px solid #0077cc;
+    padding: 10px 15px;
+    border-radius: 10px;
+    color: #cce8ff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-project:hover, .btn-code:hover {
+    background: #0077cc;
+    color: #000;
+}
