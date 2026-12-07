@@ -57,12 +57,7 @@ export const projects: Project[] = [
     tech: ['Python', 'Flask', 'Supabase', 'Active Directory', 'REST APIs'],
     status: 'live',
     image: '/projects/prisma.svg',
-    // Desabilitado até autorização para divulgação pública.
-    repo: null,
-    note: {
-      pt: 'Repositório privado — detalhes internos não são divulgados.',
-      en: 'Private repository — internal details are not disclosed.',
-    },
+    repo: 'https://github.com/Dev-AntoniEduardo/prisma-acessos',
   },
   {
     id: 'network-checker',

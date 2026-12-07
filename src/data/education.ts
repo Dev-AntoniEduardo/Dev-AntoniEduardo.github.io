@@ -13,6 +13,12 @@ export type Credential = {
 
 export const education: Credential[] = [
   {
+    title: { pt: 'Ciência da Computação', en: 'Computer Science (Bachelor’s degree)' },
+    issuer: null,
+    status: 'in-progress',
+    verifyUrl: null,
+  },
+  {
     title: { pt: 'Análise e Desenvolvimento de Sistemas (ADS)', en: 'Systems Analysis and Development (Associate degree)' },
     issuer: null,
     status: 'in-progress',

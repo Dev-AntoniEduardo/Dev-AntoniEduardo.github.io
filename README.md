@@ -125,5 +125,5 @@ Com `repo: null`, o botão aparece desabilitado com o texto "Repositório em bre
 - Período (datas) na Integrar-RS: `experience.ts`.
 - PDF do currículo: `site.ts`.
 - Links de verificação das certificações: `education.ts`.
-- Repositório do Network Checker, quando existir, e do PRISMA, se autorizado: `projects.ts`.
+- Repositório do Network Checker, quando existir: `projects.ts`.
 - Níveis de competência: revise e ajuste em `skills.ts`.

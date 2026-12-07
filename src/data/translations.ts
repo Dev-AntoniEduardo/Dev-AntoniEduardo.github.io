@@ -47,12 +47,12 @@ const pt = {
     paragraphs: [
       'Sou profissional de Tecnologia da Informação e atuo com suporte técnico N1/N2 e infraestrutura. No dia a dia, cuido de usuários, estações de trabalho, contas, chamados e da saúde dos ambientes que mantêm a operação funcionando.',
       'Esse contato direto com problemas reais me levou à automação: transformar tarefas repetitivas em scripts e integrações confiáveis. Hoje direciono meus estudos para redes, Linux, cloud computing e DevOps.',
-      'Sou estudante de Análise e Desenvolvimento de Sistemas (ADS) e aprendo construindo — em projetos pessoais, no meu homelab e em soluções que resolvem problemas do trabalho.',
+      'Sou estudante de Ciência da Computação e de Análise e Desenvolvimento de Sistemas (ADS), e aprendo construindo — em projetos pessoais, no meu homelab e em soluções que resolvem problemas do trabalho.',
     ],
     highlights: [
       { label: 'Suporte', value: 'N1 / N2' },
       { label: 'Foco atual', value: 'Redes & Cloud' },
-      { label: 'Formação', value: 'ADS (em andamento)' },
+      { label: 'Formação', value: 'Ciência da Computação · ADS' },
     ],
   },
   experience: {
@@ -145,12 +145,12 @@ const en: Translation = {
     paragraphs: [
       'I am an Information Technology professional working in L1/L2 technical support and infrastructure. Day to day, I take care of users, workstations, accounts, tickets and the health of the environments that keep operations running.',
       'Working directly with real problems led me to automation: turning repetitive tasks into reliable scripts and integrations. Today my studies are focused on networking, Linux, cloud computing and DevOps.',
-      'I am studying Systems Analysis and Development and I learn by building — through personal projects, my homelab and solutions that solve real problems at work.',
+      'I am studying Computer Science and Systems Analysis and Development, and I learn by building — through personal projects, my homelab and solutions that solve real problems at work.',
     ],
     highlights: [
       { label: 'Support', value: 'L1 / L2' },
       { label: 'Current focus', value: 'Networking & Cloud' },
-      { label: 'Education', value: 'Systems Dev. (ongoing)' },
+      { label: 'Education', value: 'Computer Science · Systems Dev.' },
     ],
   },
   experience: {
