@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#F8FAFC" stroke-opacity="0.05"/>
+    </pattern>
+    <linearGradient id="rack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="#0D1320"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <!-- rack -->
+  <g transform="translate(420 110)">
+    <rect width="360" height="460" rx="18" fill="url(#rack)" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="2"/>
+    <g fill="#0D1320" stroke="#F8FAFC" stroke-opacity="0.08">
+      <rect x="28" y="34" width="304" height="70" rx="10"/>
+      <rect x="28" y="124" width="304" height="70" rx="10"/>
+      <rect x="28" y="214" width="304" height="70" rx="10"/>
+      <rect x="28" y="304" width="304" height="70" rx="10"/>
+    </g>
+    <g fill="#22C55E"><circle cx="58" cy="69" r="6"/><circle cx="58" cy="159" r="6"/><circle cx="58" cy="249" r="6"/></g>
+    <circle cx="58" cy="339" r="6" fill="#60A5FA"/>
+    <g fill="#F8FAFC" fill-opacity="0.12">
+      <rect x="86" y="62" width="140" height="14" rx="7"/><rect x="86" y="152" width="110" height="14" rx="7"/>
+      <rect x="86" y="242" width="160" height="14" rx="7"/><rect x="86" y="332" width="90" height="14" rx="7"/>
+    </g>
+    <g fill="#3B82F6" fill-opacity="0.6">
+      <rect x="262" y="58" width="8" height="22" rx="2"/><rect x="278" y="58" width="8" height="22" rx="2"/><rect x="294" y="58" width="8" height="22" rx="2"/>
+      <rect x="262" y="148" width="8" height="22" rx="2"/><rect x="278" y="148" width="8" height="22" rx="2"/>
+    </g>
+    <text x="180" y="425" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="20" fill="#94A3B8">docker compose up -d</text>
+  </g>
+  <!-- containers -->
+  <g font-family="ui-monospace, Consolas, monospace" font-size="18">
+    <g transform="translate(150 200)"><rect width="180" height="64" rx="12" fill="#111827" stroke="#60A5FA" stroke-opacity="0.5"/><text x="90" y="39" text-anchor="middle" fill="#F8FAFC">nginx</text></g>
+    <g transform="translate(150 410)"><rect width="180" height="64" rx="12" fill="#111827" stroke="#60A5FA" stroke-opacity="0.5"/><text x="90" y="39" text-anchor="middle" fill="#F8FAFC">grafana</text></g>
+    <g transform="translate(870 200)"><rect width="180" height="64" rx="12" fill="#111827" stroke="#60A5FA" stroke-opacity="0.5"/><text x="90" y="39" text-anchor="middle" fill="#F8FAFC">zabbix</text></g>
+    <g transform="translate(870 410)"><rect width="180" height="64" rx="12" fill="#111827" stroke="#60A5FA" stroke-opacity="0.5"/><text x="90" y="39" text-anchor="middle" fill="#F8FAFC">ubuntu</text></g>
+  </g>
+  <g stroke="#3B82F6" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 8" fill="none">
+    <path d="M330 232H420"/><path d="M330 442H420"/><path d="M780 232H870"/><path d="M780 442H870"/>
+  </g>
+</svg>

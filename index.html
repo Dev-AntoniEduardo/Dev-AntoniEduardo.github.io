@@ -1,74 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Antoni Cunha — Infraestrutura & DevOps</title>
-  <meta name="description" content="Portfólio de Antoni Cunha: infraestrutura de TI, automação com Python e PowerShell, e transição para Cloud e DevOps." />
-  <meta property="og:title" content="Antoni Cunha — Infraestrutura & DevOps" />
-  <meta property="og:description" content="Automação de TI, Active Directory, Python, PowerShell e projetos de Cloud/DevOps." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://dev-antonieduardo.github.io/" />
-  <meta name="theme-color" content="#0e1116" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236d4aff'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EAC%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <a href="#conteudo" class="pular">Pular para o conteúdo</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antoni Cunha — Redes, Infraestrutura e DevOps</title>
+    <meta
+      name="description"
+      content="Portfólio de Antoni Cunha, profissional de TI com experiência em suporte técnico e infraestrutura, com foco em redes, Linux, cloud e DevOps."
+    />
+    <meta name="author" content="Antoni Cunha" />
+    <meta name="theme-color" content="#080B12" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-  <header class="nav">
-    <a href="#inicio" class="logo" id="logo" aria-label="Início"></a>
-    <nav aria-label="Principal">
-      <a href="#sobre">Sobre</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#contato">Contato</a>
-      <button id="tema" type="button" aria-label="Alternar tema claro/escuro">◐</button>
-    </nav>
-  </header>
-
-  <main id="conteudo">
-    <section id="inicio" class="hero">
-      <p id="disponivel" class="disponivel"></p>
-      <p class="prompt" aria-hidden="true"><span>~$</span> whoami</p>
-      <h1 id="nome"></h1>
-      <p id="titulo" class="titulo"></p>
-      <p id="bio" class="bio"></p>
-      <div class="acoes">
-        <a href="#projetos" class="btn">Ver projetos</a>
-        <a id="cv" class="btn btn-sec" target="_blank" rel="noopener">Currículo ↗</a>
-      </div>
-      <ul id="sociais" class="sociais"></ul>
-    </section>
-
-    <section id="sobre" aria-labelledby="t-sobre">
-      <h2 class="secao" id="t-sobre">Sobre mim</h2>
-      <div class="sobre-grade">
-        <div id="sobre-texto"></div>
-        <div>
-          <h3 class="sub">Uso no dia a dia</h3>
-          <ul id="habilidades" class="tags"></ul>
-          <h3 class="sub">Estudando agora</h3>
-          <ul id="estudando" class="tags tags-estudo"></ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="projetos" aria-labelledby="t-projetos">
-      <h2 class="secao" id="t-projetos">Projetos</h2>
-      <div class="filtros" id="filtros" role="group" aria-label="Filtrar projetos por status"></div>
-      <div id="grade" class="grade" aria-live="polite"></div>
-    </section>
-
-    <section id="contato" class="contato" aria-labelledby="t-contato">
-      <h2 class="secao" id="t-contato">Vamos conversar</h2>
-      <p>Tem uma vaga, uma ideia ou um projeto de infraestrutura? Me chame.</p>
-      <div id="links" class="acoes"></div>
-    </section>
-  </main>
-
-  <footer><p id="rodape"></p></footer>
-
-  <script src="dados.js"></script>
-  <script src="script.js"></script>
-</body>
+    <!-- Open Graph / redes sociais -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ANTONI.DEV" />
+    <meta property="og:title" content="Antoni Cunha — Redes, Infraestrutura e DevOps" />
+    <meta
+      property="og:description"
+      content="Profissional de TI com experiência em suporte e infraestrutura, focado em redes, Linux, cloud e DevOps."
+    />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content="https://dev-antonieduardo.github.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://dev-antonieduardo.github.io/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://dev-antonieduardo.github.io/" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Este site precisa de JavaScript. / This site requires JavaScript.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
