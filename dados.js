@@ -13,6 +13,8 @@ const PERFIL = {
     "Meu foco é transformar tarefas repetitivas em automação: scripts em PowerShell e Python, integrações entre sistemas e pipelines com GitHub Actions. Sou estudante de Análise e Desenvolvimento de Sistemas.",
     "Procuro vagas de DevOps Engineer Jr, Cloud Engineer Jr ou Infrastructure Engineer Jr."
   ],
+  disponivel: "Aberto a vagas DevOps · Cloud · Infra Jr",
+  curriculo: "https://github.com/Dev-AntoniEduardo/Curriculo",
   habilidades: ["Linux", "Windows Server", "Active Directory", "PowerShell", "Python", "Git", "GitHub Actions", "Zimbra", "GLPI", "Redes e troubleshooting"],
   estudando: ["AWS", "Docker", "Kubernetes", "Terraform", "Zabbix", "Grafana", "Go"],
   links: {
@@ -27,7 +29,15 @@ const PERFIL = {
 const projetos = [
   {
     titulo: "P.R.I.S.M.A.",
-    descricao: "Plataforma de Registro, Integração e Segurança Multissistema de Acessos. Gestores e RH pedem acessos por formulário, a TI aprova com um clique no Telegram e o sistema executa sozinho no Active Directory, Zimbra e GLPI, com tudo registrado para auditoria. Cobre VPN/home office, admissão, desligamento e férias.",
+    subtitulo: "Plataforma de Registro, Integração e Segurança Multissistema de Acessos",
+    descricao: "Gestores e RH pedem acessos por formulário, a TI aprova com um clique no Telegram e o sistema executa sozinho no Active Directory, no Zimbra e no GLPI. A TI deixa de digitar e passa a aprovar e auditar.",
+    destaques: [
+      "Cobre VPN/home office, admissão, desligamento e férias, incluindo desfazer as férias no retorno",
+      "VPN liberada de manhã e removida à meia-noite automaticamente, com whitelist editável",
+      "Abre um chamado no GLPI para cada pedido aprovado",
+      "Tudo registrado para auditoria",
+      "Testes automatizados e CI com GitHub Actions"
+    ],
     tecnologias: ["Python", "Flask", "PowerShell", "Active Directory", "Supabase", "Telegram Bot", "GitHub Actions"],
     status: "concluido",
     ano: 2026,
@@ -51,7 +61,7 @@ const projetos = [
     status: "futuro",
     ano: 2027,
     link: "",
-    codigo: "https://github.com/Dev-AntoniEduardo/aws-terraform-devops-lab"
+    codigo: ""
   },
   {
     titulo: "DevOps HomeLab",
@@ -60,7 +70,7 @@ const projetos = [
     status: "futuro",
     ano: 2027,
     link: "",
-    codigo: "https://github.com/Dev-AntoniEduardo/devops-homelab"
+    codigo: ""
   },
   {
     titulo: "Digital Trash Monitor",
