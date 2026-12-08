@@ -1,43 +1,33 @@
-import { Award, ExternalLink, GraduationCap, Plus } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 import { certifications, education, type Credential, type CredentialStatus } from '../data/education'
 import { useLanguage } from '../hooks/useLanguage'
-import { Reveal } from './ui/Reveal'
 import { Section } from './ui/Section'
+import { StatusDot, type Tone } from './ui/StatusDot'
 
-const statusStyle: Record<CredentialStatus, string> = {
-  completed: 'border-terminal/30 bg-terminal/10 text-terminal',
-  'in-progress': 'border-amber-400/30 bg-amber-400/10 text-amber-300',
-  preparing: 'border-blue/30 bg-blue/10 text-blue-light',
-}
+const tone: Record<CredentialStatus, Tone> = { completed: 'ok', 'in-progress': 'wip', preparing: 'muted' }
 
-function CredentialItem({ item, icon }: { item: Credential; icon: ReactNode }) {
+function CredentialRow({ item }: { item: Credential }) {
   const { t, l } = useLanguage()
   return (
-    <li className="glass flex items-start gap-4 rounded-2xl p-5 transition-colors hover:border-blue/40">
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue/10 text-blue-light ring-1 ring-blue/25">
-        {icon}
-      </span>
-      <div className="min-w-0 flex-1">
-        <h4 className="font-semibold">{l(item.title)}</h4>
+    <li className="flex items-start justify-between gap-4 border-b border-line py-4">
+      <div className="min-w-0">
+        <p className="font-medium">{l(item.title)}</p>
         {item.issuer && <p className="mt-0.5 text-sm text-muted">{item.issuer}</p>}
-        <div className="mt-3 flex flex-wrap items-center gap-3">
-          <span className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${statusStyle[item.status]}`}>
-            {t.education.status[item.status]}
-          </span>
-          {item.verifyUrl && (
-            <a
-              href={item.verifyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-medium text-blue-light hover:underline"
-            >
-              {t.education.verify}
-              <ExternalLink className="size-3" aria-hidden="true" />
-            </a>
-          )}
-        </div>
+        {item.verifyUrl && (
+          <a
+            href={item.verifyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-1 inline-flex items-center gap-1 text-sm text-blue-light hover:underline"
+          >
+            {t.education.verify}
+            <ArrowUpRight className="size-3.5" aria-hidden="true" />
+          </a>
+        )}
       </div>
+      <span className="shrink-0 pt-1">
+        <StatusDot tone={tone[item.status]} label={t.education.statuses[item.status]} />
+      </span>
     </li>
   )
 }
@@ -45,29 +35,25 @@ function CredentialItem({ item, icon }: { item: Credential; icon: ReactNode }) {
 export function Education() {
   const { t } = useLanguage()
   return (
-    <Section id="education" eyebrow={t.education.eyebrow} title={t.education.title}>
-      <div className="grid gap-10 lg:grid-cols-2">
-        <Reveal>
-          <h3 className="mb-4 font-mono text-xs tracking-wider text-muted uppercase">{t.education.degree}</h3>
-          <ul className="grid gap-3">
+    <Section id="education" index="05" label={t.education.label}>
+      <div className="grid gap-12 md:grid-cols-2">
+        <div>
+          <h3 className="font-mono text-xs text-muted">{t.education.degree}</h3>
+          <ul className="mt-3 border-t border-line">
             {education.map((e, i) => (
-              <CredentialItem key={i} item={e} icon={<GraduationCap className="size-5" aria-hidden="true" />} />
+              <CredentialRow key={i} item={e} />
             ))}
           </ul>
-        </Reveal>
-
-        <Reveal delay={0.1}>
-          <h3 className="mb-4 font-mono text-xs tracking-wider text-muted uppercase">{t.education.certs}</h3>
-          <ul className="grid gap-3">
+        </div>
+        <div>
+          <h3 className="font-mono text-xs text-muted">{t.education.certs}</h3>
+          <ul className="mt-3 border-t border-line">
             {certifications.map((c, i) => (
-              <CredentialItem key={i} item={c} icon={<Award className="size-5" aria-hidden="true" />} />
+              <CredentialRow key={i} item={c} />
             ))}
-            <li className="flex items-center gap-3 rounded-2xl border border-dashed border-white/10 p-5 text-sm text-muted">
-              <Plus className="size-4" aria-hidden="true" />
-              {t.education.upcoming}
-            </li>
           </ul>
-        </Reveal>
+          <p className="mt-4 text-sm text-muted">{t.education.upcoming}</p>
+        </div>
       </div>
     </Section>
   )

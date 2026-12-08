@@ -17,13 +17,13 @@ export default function App() {
   const reduce = useReducedMotion()
   const first = useRef(true)
 
-  // Transição suave ao trocar de idioma (sem remontar a página).
+  // Troca de idioma: cross-fade curto, sem remontar a página (DESIGN.md → Movimento).
   useEffect(() => {
     if (first.current) {
       first.current = false
       return
     }
-    if (!reduce) animate(scope.current, { opacity: [0.15, 1], filter: ['blur(4px)', 'blur(0px)'] }, { duration: 0.4 })
+    if (!reduce) animate(scope.current, { opacity: [0.4, 1] }, { duration: 0.2, ease: [0.23, 1, 0.32, 1] })
   }, [lang, animate, scope, reduce])
 
   return (

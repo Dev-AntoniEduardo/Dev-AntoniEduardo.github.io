@@ -1,18 +1,18 @@
 import { motion, useReducedMotion } from 'motion/react'
 import type { ReactNode } from 'react'
 
-type Props = { children: ReactNode; delay?: number; className?: string; y?: number }
+type Props = { children: ReactNode; delay?: number; className?: string }
 
-/** Faz o conteúdo surgir suavemente ao entrar na tela (respeita prefers-reduced-motion). */
-export function Reveal({ children, delay = 0, className, y = 24 }: Props) {
+/** Entrada discreta ao rolar: opacidade + 12px, 400ms (DESIGN.md → Movimento). */
+export function Reveal({ children, delay = 0, className }: Props) {
   const reduce = useReducedMotion()
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y }}
+      initial={reduce ? false : { opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, margin: '-64px' }}
+      transition={{ duration: 0.4, delay, ease: [0.23, 1, 0.32, 1] }}
     >
       {children}
     </motion.div>

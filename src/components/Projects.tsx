@@ -1,67 +1,58 @@
-import { ExternalLink, Lock } from 'lucide-react'
+import { ArrowUpRight, Lock } from 'lucide-react'
 import { projects, type Project, type ProjectStatus } from '../data/projects'
 import { useLanguage } from '../hooks/useLanguage'
 import { GithubIcon } from './ui/BrandIcons'
-import { Reveal } from './ui/Reveal'
+import { buttonClass } from './ui/Button'
 import { Section } from './ui/Section'
+import { StatusDot, type Tone } from './ui/StatusDot'
 
-const statusStyle: Record<ProjectStatus, string> = {
-  live: 'border-terminal/30 bg-terminal/10 text-terminal',
-  'in-progress': 'border-amber-400/30 bg-amber-400/10 text-amber-300',
-  planned: 'border-blue/30 bg-blue/10 text-blue-light',
-}
+const tone: Record<ProjectStatus, Tone> = { live: 'ok', 'in-progress': 'wip', planned: 'muted' }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectRow({ project }: { project: Project }) {
   const { t, l } = useLanguage()
   return (
-    <article className="glass group flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1.5 hover:border-blue/40 hover:shadow-[0_20px_60px_-20px] hover:shadow-blue/30">
-      <div className="relative aspect-[16/9] overflow-hidden border-b border-white/5 bg-bg-2">
-        <img
-          src={project.image}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          width={1200}
-          height={675}
-          className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-        />
-        <span className="absolute top-4 left-4 font-mono text-xs font-semibold text-white/70">{project.index}</span>
-        <span
-          className={`absolute top-3 right-3 rounded-full border px-2.5 py-0.5 text-[11px] font-medium backdrop-blur ${statusStyle[project.status]}`}
-        >
-          {t.projects.status[project.status]}
-        </span>
-      </div>
+    <article className="grid gap-6 border-b border-line py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10">
+      <img
+        src={project.image}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        width={1200}
+        height={675}
+        className="aspect-[16/9] w-full rounded-lg border border-line bg-bg-2 object-cover"
+      />
 
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-xl font-semibold">{project.title}</h3>
-        {project.subtitle && <p className="mt-1 text-xs font-medium text-blue-light">{l(project.subtitle)}</p>}
-        <p className="mt-3 text-sm leading-relaxed text-muted">{l(project.description)}</p>
+      <div className="flex flex-col">
+        <div className="flex items-center justify-between gap-4">
+          <span className="font-mono text-xs text-muted">{project.index}</span>
+          <StatusDot tone={tone[project.status]} label={t.projects.statuses[project.status]} />
+        </div>
 
-        <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tecnologias">
-          {project.tech.map((tech) => (
-            <li key={tech} className="rounded-md bg-white/[0.04] px-2 py-1 font-mono text-[11px] text-fg/80 ring-1 ring-white/5">
-              {tech}
-            </li>
-          ))}
-        </ul>
+        <h3 className="mt-3 text-2xl font-semibold tracking-tight">{project.title}</h3>
+        {project.subtitle && <p className="mt-1 text-sm text-muted">{l(project.subtitle)}</p>}
+        <p className="mt-4 leading-relaxed text-fg/80">{l(project.description)}</p>
 
-        <div className="mt-auto flex flex-wrap gap-2 pt-6">
+        <dl className="mt-6 grid grid-cols-[4.5rem_1fr] items-start gap-x-4 text-sm">
+          <dt className="pt-1 font-mono text-xs text-muted">{t.projects.stack}</dt>
+          <dd>
+            <ul className="flex flex-wrap gap-1.5">
+              {project.tech.map((tech) => (
+                <li key={tech} className="rounded border border-line px-2 py-0.5 font-mono text-xs text-fg/80">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </dl>
+
+        <div className="mt-8 flex flex-wrap items-center gap-3">
           {project.repo ? (
-            <a
-              href={project.repo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-white/[0.06] px-4 text-sm font-medium transition-colors hover:bg-blue hover:text-white"
-            >
+            <a href={project.repo} target="_blank" rel="noopener noreferrer" className={buttonClass('secondary')}>
               <GithubIcon className="size-4" />
-              {t.projects.github}
+              {t.projects.code}
             </a>
           ) : (
-            <span
-              aria-disabled="true"
-              className="inline-flex min-h-10 cursor-not-allowed items-center gap-2 rounded-lg border border-dashed border-white/10 px-4 text-sm text-muted"
-            >
+            <span className="inline-flex min-h-11 items-center gap-2 text-sm text-muted">
               <Lock className="size-3.5" aria-hidden="true" />
               {t.projects.repoUnavailable}
             </span>
@@ -71,14 +62,14 @@ function ProjectCard({ project }: { project: Project }) {
               href={project.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium text-blue-light hover:bg-white/5"
+              className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-semibold text-blue-light hover:underline"
             >
               {t.projects.demo}
-              <ExternalLink className="size-3.5" aria-hidden="true" />
+              <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
           )}
         </div>
-        {project.note && <p className="mt-3 text-xs text-muted/80">{l(project.note)}</p>}
+        {project.note && <p className="mt-3 text-xs text-muted">{l(project.note)}</p>}
       </div>
     </article>
   )
@@ -87,18 +78,10 @@ function ProjectCard({ project }: { project: Project }) {
 export function Projects() {
   const { t } = useLanguage()
   return (
-    <Section
-      id="projects"
-      eyebrow={t.projects.eyebrow}
-      title={t.projects.title}
-      subtitle={t.projects.subtitle}
-      className="bg-bg-2/60"
-    >
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p, i) => (
-          <Reveal key={p.id} delay={i * 0.08} className="h-full">
-            <ProjectCard project={p} />
-          </Reveal>
+    <Section id="projects" index="04" label={t.projects.label} lead={t.projects.lead}>
+      <div className="border-t border-line">
+        {projects.map((p) => (
+          <ProjectRow key={p.id} project={p} />
         ))}
       </div>
     </Section>

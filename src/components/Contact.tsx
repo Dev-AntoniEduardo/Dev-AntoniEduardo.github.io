@@ -1,92 +1,84 @@
-import { Check, Copy, Mail } from 'lucide-react'
-import { useState } from 'react'
+import { Check, Copy } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { site } from '../config/site'
 import { useLanguage } from '../hooks/useLanguage'
-import { ButtonLink } from './ui/Button'
 import { GithubIcon, LinkedinIcon } from './ui/BrandIcons'
-import { Reveal } from './ui/Reveal'
+import { buttonClass } from './ui/Button'
+import { Section } from './ui/Section'
+
+type CopyState = 'idle' | 'copied' | 'failed'
 
 export function Contact() {
   const { t } = useLanguage()
-  const [copied, setCopied] = useState(false)
+  const [state, setState] = useState<CopyState>('idle')
+  const timer = useRef<number | undefined>(undefined)
+
+  useEffect(() => () => window.clearTimeout(timer.current), [])
 
   const copy = async () => {
+    window.clearTimeout(timer.current)
     try {
       await navigator.clipboard.writeText(site.email)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      setState('copied')
     } catch {
-      /* clipboard indisponível: ignora */
+      setState('failed')
     }
+    timer.current = window.setTimeout(() => setState('idle'), 2500)
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative py-24 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <Reveal>
-          <div className="glass relative isolate overflow-hidden rounded-3xl px-6 py-16 text-center sm:px-16">
-            <div aria-hidden="true" className="grid-bg absolute inset-0 -z-10 opacity-60" />
-            <div
-              aria-hidden="true"
-              className="absolute top-0 left-1/2 -z-10 h-64 w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue/25 blur-[100px]"
-            />
+    <Section id="contact" index="06" label={t.contact.label} lead={t.contact.lead}>
+      <p className="max-w-xl leading-relaxed text-muted">{t.contact.text}</p>
 
-            <p className="font-mono text-xs font-medium tracking-[0.2em] text-blue-light uppercase">
-              <span className="text-muted">//</span> {t.contact.eyebrow}
-            </p>
-            <h2 id="contact-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
-              {t.contact.title}
-            </h2>
-            <p className="mx-auto mt-5 max-w-xl text-muted">{t.contact.text}</p>
+      {site.email && (
+        <>
+          <a
+            href={`mailto:${site.email}`}
+            className="mt-8 inline-block text-xl font-medium break-all text-blue-light underline-offset-4 hover:underline sm:text-3xl"
+          >
+            {site.email}
+          </a>
 
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-              {site.email && (
-                <>
-                  <ButtonLink href={`mailto:${site.email}`} icon={<Mail className="size-4" aria-hidden="true" />}>
-                    {t.contact.email}
-                  </ButtonLink>
-                  <button
-                    type="button"
-                    onClick={copy}
-                    className="glass inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors hover:border-blue-light/50"
-                    aria-live="polite"
-                  >
-                    {copied ? (
-                      <Check className="size-4 text-terminal" aria-hidden="true" />
-                    ) : (
-                      <Copy className="size-4" aria-hidden="true" />
-                    )}
-                    {copied ? t.contact.copied : t.contact.copy}
-                  </button>
-                </>
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <button type="button" onClick={copy} className={buttonClass('secondary')}>
+              {state === 'copied' ? (
+                <Check className="size-4 text-ok" aria-hidden="true" />
+              ) : (
+                <Copy className="size-4" aria-hidden="true" />
               )}
-            </div>
-
-            <ul className="mt-8 flex justify-center gap-3">
-              <li>
-                <a
-                  href={site.socials.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm text-muted transition-colors hover:bg-white/5 hover:text-fg"
-                >
-                  <LinkedinIcon className="size-4" /> LinkedIn
-                </a>
-              </li>
-              <li>
-                <a
-                  href={site.socials.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm text-muted transition-colors hover:bg-white/5 hover:text-fg"
-                >
-                  <GithubIcon className="size-4" /> GitHub
-                </a>
-              </li>
-            </ul>
+              {state === 'copied' ? t.contact.copied : t.contact.copy}
+            </button>
+            <p role="status" className="text-sm text-muted">
+              {state === 'failed' ? t.contact.copyFailed : ''}
+            </p>
           </div>
-        </Reveal>
-      </div>
-    </section>
+        </>
+      )}
+
+      <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 text-sm">
+        <li>
+          <a
+            href={site.socials.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-2 text-muted transition-colors duration-150 hover:text-fg"
+          >
+            <LinkedinIcon className="size-4" />
+            LinkedIn
+          </a>
+        </li>
+        <li>
+          <a
+            href={site.socials.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-2 text-muted transition-colors duration-150 hover:text-fg"
+          >
+            <GithubIcon className="size-4" />
+            GitHub
+          </a>
+        </li>
+      </ul>
+    </Section>
   )
 }

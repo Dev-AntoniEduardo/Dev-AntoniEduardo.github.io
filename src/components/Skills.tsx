@@ -1,7 +1,6 @@
 import { Cloud, Code2, Network, Server, type LucideIcon } from 'lucide-react'
 import { skillCategories, type SkillCategory, type SkillLevel } from '../data/skills'
 import { useLanguage } from '../hooks/useLanguage'
-import { Reveal } from './ui/Reveal'
 import { Section } from './ui/Section'
 
 const icons: Record<SkillCategory['id'], LucideIcon> = {
@@ -11,24 +10,15 @@ const icons: Record<SkillCategory['id'], LucideIcon> = {
   automation: Code2,
 }
 
-/** Barras de nível: 3 = uso diário, 2 = aplico em projetos, 1 = aprendendo. */
-const levelBars: Record<SkillLevel, number> = { daily: 3, working: 2, learning: 1 }
-const levelStyle: Record<SkillLevel, string> = {
-  daily: 'border-blue/35 bg-blue/10 text-fg',
-  working: 'border-white/10 bg-white/[0.03] text-fg/90',
-  learning: 'border-dashed border-white/15 text-muted',
-}
+/** 3 = uso diário, 2 = em projetos, 1 = estudando. */
+const LEVELS: Record<SkillLevel, number> = { daily: 3, working: 2, learning: 1 }
 
-function LevelMeter({ level }: { level: SkillLevel }) {
-  const n = levelBars[level]
+function Meter({ level }: { level: SkillLevel }) {
+  const n = LEVELS[level]
   return (
     <span className="flex items-end gap-0.5" aria-hidden="true">
       {[1, 2, 3].map((i) => (
-        <span
-          key={i}
-          className={`w-1 rounded-sm ${i <= n ? 'bg-blue-light' : 'bg-white/15'}`}
-          style={{ height: 4 + i * 3 }}
-        />
+        <span key={i} className={`w-1 ${i <= n ? 'bg-blue-light' : 'bg-line'}`} style={{ height: 4 + i * 3 }} />
       ))}
     </span>
   )
@@ -36,47 +26,40 @@ function LevelMeter({ level }: { level: SkillLevel }) {
 
 export function Skills() {
   const { t, l } = useLanguage()
-  const levels = Object.keys(levelBars) as SkillLevel[]
+  const levels = Object.keys(LEVELS) as SkillLevel[]
 
   return (
-    <Section id="skills" eyebrow={t.skills.eyebrow} title={t.skills.title} subtitle={t.skills.subtitle}>
-      <Reveal>
-        <ul className="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-          {levels.map((lv) => (
-            <li key={lv} className="flex items-center gap-2">
-              <LevelMeter level={lv} />
-              {t.skills.levels[lv]}
-            </li>
-          ))}
-        </ul>
-      </Reveal>
+    <Section id="skills" index="03" label={t.skills.label} lead={t.skills.lead}>
+      <ul className="mb-12 flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted" aria-hidden="true">
+        {levels.map((lv) => (
+          <li key={lv} className="flex items-center gap-2">
+            <Meter level={lv} />
+            {t.skills.levels[lv]}
+          </li>
+        ))}
+      </ul>
 
-      <div className="grid gap-5 md:grid-cols-2">
-        {skillCategories.map((cat, i) => {
+      <div className="grid gap-x-12 gap-y-12 sm:grid-cols-2">
+        {skillCategories.map((cat) => {
           const Icon = icons[cat.id]
           return (
-            <Reveal key={cat.id} delay={i * 0.08}>
-              <article className="glass group h-full rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue/40">
-                <header className="flex items-center gap-3">
-                  <span className="flex size-10 items-center justify-center rounded-xl bg-blue/10 text-blue-light ring-1 ring-blue/25 transition-colors group-hover:bg-blue/20">
-                    <Icon className="size-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="text-lg font-semibold">{l(cat.title)}</h3>
-                </header>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {cat.skills.map((s) => (
-                    <li
-                      key={s.name}
-                      className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 font-mono text-xs ${levelStyle[s.level]}`}
-                    >
-                      <LevelMeter level={s.level} />
-                      {s.name}
-                      <span className="sr-only">({t.skills.levels[s.level]})</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </Reveal>
+            <div key={cat.id}>
+              <h3 className="flex items-center gap-2 text-sm font-semibold">
+                <Icon className="size-4 text-muted" aria-hidden="true" />
+                {l(cat.title)}
+              </h3>
+              <ul className="mt-4 border-t border-line">
+                {cat.skills.map((s) => (
+                  <li key={s.name} className="flex items-center justify-between gap-4 border-b border-line py-2.5 text-sm">
+                    <span>{s.name}</span>
+                    <span className="flex items-center gap-2.5 text-xs text-muted">
+                      {t.skills.levels[s.level]}
+                      <Meter level={s.level} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )
         })}
       </div>

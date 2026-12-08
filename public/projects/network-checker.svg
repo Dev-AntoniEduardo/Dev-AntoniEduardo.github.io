@@ -1,38 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
-  <defs>
-    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#22C55E" stop-opacity="0.18"/>
-      <stop offset="1" stop-color="#22C55E" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#F8FAFC" stroke-opacity="0.04"/>
-    </pattern>
-  </defs>
-  <rect width="1200" height="675" fill="#0D1320"/>
-  <rect width="1200" height="675" fill="url(#grid)"/>
-  <rect width="1200" height="675" fill="url(#glow)"/>
-  <!-- radar -->
-  <g transform="translate(600 338)" fill="none">
-    <circle r="230" stroke="#22C55E" stroke-opacity="0.15" stroke-width="2"/>
-    <circle r="160" stroke="#22C55E" stroke-opacity="0.2" stroke-width="2"/>
-    <circle r="90" stroke="#22C55E" stroke-opacity="0.3" stroke-width="2"/>
-    <path d="M-240 0H240M0 -240V240" stroke="#22C55E" stroke-opacity="0.12"/>
-    <path d="M0 0L200 -115A230 230 0 0 1 228 30Z" fill="#22C55E" fill-opacity="0.12" stroke="none"/>
-    <circle r="14" fill="#22C55E"/>
-  </g>
-  <!-- nós -->
-  <g>
-    <circle cx="770" cy="250" r="10" fill="#22C55E"/>
-    <circle cx="470" cy="210" r="10" fill="#22C55E"/>
-    <circle cx="690" cy="490" r="10" fill="#60A5FA"/>
-    <circle cx="430" cy="440" r="10" fill="#EF4444" fill-opacity="0.85"/>
-  </g>
-  <g font-family="ui-monospace, Consolas, monospace" font-size="19">
-    <text x="790" y="245" fill="#F8FAFC">:443 open</text>
-    <text x="300" y="205" fill="#F8FAFC">:22 open</text>
-    <text x="710" y="515" fill="#94A3B8">:3306 filtered</text>
-    <text x="260" y="470" fill="#FCA5A5">:8080 timeout</text>
-  </g>
-  <text x="60" y="620" font-family="ui-monospace, Consolas, monospace" font-size="22" fill="#94A3B8">$ netcheck --hosts servers.txt --ports 22,443</text>
-  <text x="1140" y="80" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="28" font-weight="700" fill="#60A5FA">go</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"><rect width="1200" height="675" fill="#0D1320"/>
+<text x="72" y="96" font-size="34" fill="#94A3B8">network-checker / flow</text>
+<g font-size="44" fill="#F8FAFC" stroke-width="3" text-anchor="middle">
+<rect x="70" y="270" width="320" height="140" rx="8" fill="none" stroke="#3B82F6"/><text x="230" y="332" fill="#60A5FA" font-size="48">checker</text><text x="230" y="382" font-size="30" fill="#94A3B8">go</text>
+<rect x="470" y="290" width="260" height="100" rx="8" fill="none" stroke="#334155"/><text x="600" y="355">tcp/ip</text>
+<rect x="810" y="290" width="320" height="100" rx="8" fill="none" stroke="#334155"/><text x="970" y="355">host:port</text>
+<path d="M390 340H470M730 340H810" stroke="#334155" fill="none"/>
+</g>
 </svg>

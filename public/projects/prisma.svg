@@ -1,36 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
-  <defs>
-    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.55">
-      <stop offset="0" stop-color="#3B82F6" stop-opacity="0.4"/>
-      <stop offset="1" stop-color="#3B82F6" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="prism" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#60A5FA"/>
-      <stop offset="1" stop-color="#1D4ED8"/>
-    </linearGradient>
-    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.5" fill="#F8FAFC" fill-opacity="0.07"/>
-    </pattern>
-  </defs>
-  <rect width="1200" height="675" fill="#0D1320"/>
-  <rect width="1200" height="675" fill="url(#dots)"/>
-  <rect width="1200" height="675" fill="url(#glow)"/>
-  <!-- entrada -->
-  <path d="M120 338H470" stroke="#F8FAFC" stroke-opacity="0.6" stroke-width="4"/>
-  <!-- prisma -->
-  <path d="M600 160L760 470H440Z" fill="url(#prism)" fill-opacity="0.18" stroke="url(#prism)" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M600 160L640 470" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="2"/>
-  <!-- saídas -->
-  <g stroke-width="4" fill="none" stroke-linecap="round">
-    <path d="M700 300L1000 200" stroke="#60A5FA"/>
-    <path d="M710 338L1000 338" stroke="#3B82F6"/>
-    <path d="M700 376L1000 476" stroke="#22C55E"/>
-  </g>
-  <g font-family="ui-monospace, Consolas, monospace" font-size="20">
-    <g transform="translate(1010 178)"><rect width="140" height="44" rx="10" fill="#111827" stroke="#60A5FA" stroke-opacity="0.5"/><text x="70" y="29" text-anchor="middle" fill="#F8FAFC">directory</text></g>
-    <g transform="translate(1010 316)"><rect width="140" height="44" rx="10" fill="#111827" stroke="#3B82F6" stroke-opacity="0.5"/><text x="70" y="29" text-anchor="middle" fill="#F8FAFC">email</text></g>
-    <g transform="translate(1010 454)"><rect width="140" height="44" rx="10" fill="#111827" stroke="#22C55E" stroke-opacity="0.5"/><text x="70" y="29" text-anchor="middle" fill="#F8FAFC">audit log</text></g>
-    <g transform="translate(60 316)"><rect width="120" height="44" rx="10" fill="#111827" stroke="#F8FAFC" stroke-opacity="0.2"/><text x="60" y="29" text-anchor="middle" fill="#94A3B8">request</text></g>
-  </g>
-  <text x="600" y="560" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="44" font-weight="700" letter-spacing="14" fill="#F8FAFC">PRISMA</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"><rect width="1200" height="675" fill="#0D1320"/>
+<text x="72" y="96" font-size="34" fill="#94A3B8">prisma / services</text>
+<g font-size="40" fill="#F8FAFC" stroke-width="3" text-anchor="middle">
+<rect x="70" y="280" width="420" height="140" rx="8" fill="none" stroke="#3B82F6"/><text x="280" y="342" fill="#60A5FA" font-size="48">prisma</text><text x="280" y="392" font-size="30" fill="#94A3B8">python · flask</text>
+<rect x="690" y="150" width="440" height="100" rx="8" fill="none" stroke="#334155"/><text x="910" y="214">supabase</text>
+<rect x="690" y="300" width="440" height="100" rx="8" fill="none" stroke="#334155"/><text x="910" y="364">active directory</text>
+<rect x="690" y="450" width="440" height="100" rx="8" fill="none" stroke="#334155"/><text x="910" y="514">rest apis</text>
+<path d="M490 350H590V200H690M590 350H690M590 350V500H690" stroke="#334155" fill="none"/>
+</g>
 </svg>

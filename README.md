@@ -53,14 +53,18 @@ src/
     useLanguage.ts         # idioma atual + traduções
     useActiveSection.ts    # seção ativa no menu
   components/
-    Navbar.tsx  Hero.tsx  TerminalCard.tsx  About.tsx  Experience.tsx
+    Navbar.tsx  Hero.tsx  ProfileCard.tsx  About.tsx  Experience.tsx
     Skills.tsx  Projects.tsx  Education.tsx  Contact.tsx  Footer.tsx
     LanguageSwitcher.tsx
-    ui/                    # Section, Reveal, Button, ícones de marca
+    ui/                    # Section, Reveal, Button, StatusDot, ícones de marca
   App.tsx
   main.tsx
   index.css                # tema (cores, fontes) e estilos globais
 ```
+
+## Design
+
+As regras visuais (cores, raios, espaçamento, tipografia, movimento e o que é proibido) estão em [DESIGN.md](DESIGN.md). Siga esse contrato ao criar seções novas: um só acento azul, raios 4/8, seções com `border-t` e o componente `Section`.
 
 ## Como alterar textos e dados
 
@@ -118,7 +122,7 @@ Com `repo: null`, o botão aparece desabilitado com o texto "Repositório em bre
 - Respeita `prefers-reduced-motion`.
 - Imagens com `loading="lazy"` e dimensões definidas.
 - Sem rolagem horizontal em telas pequenas.
-- O terminal do hero é decorativo e está marcado como "dados ilustrativos".
+- A ficha `antoni.yaml` do hero usa só dados reais de `site.ts` e `data/`.
 
 ## Informações a revisar
 
